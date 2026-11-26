@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARTS Framework in Practice</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#1f2a52',
+                            teal: '#00bec7',
+                            pink: '#e72582',
+                            ice: '#d2f0f0',
+                            grey: '#abb5bf'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth transitions */
+        .tab-content, .main-tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .active-content {
+            display: block !important;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Highlight tags in prompts */
+        .prompt-tag {
+            font-size: 0.70rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.25rem;
+            margin-left: 0.3rem;
+            letter-spacing: 0.05em;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .tag-p { background-color: #1f2a52; color: #ffffff; }
+        .tag-a { background-color: #e72582; color: #ffffff; }
+        .tag-r { background-color: #00bec7; color: #1f2a52; }
+        .tag-t { background-color: #abb5bf; color: #1f2a52; }
+        .tag-s { background-color: #d2f0f0; color: #1f2a52; border: 1px solid #abb5bf; }
+
+        /* Main Tab Styling */
+        .main-tab-btn {
+            border-bottom: 3px solid transparent;
+        }
+        .main-tab-btn.active-tab {
+            border-bottom-color: #e72582; /* Pink underline for active */
+            color: #1f2a52;
+            font-weight: 700;
+        }
+
+        /* Mobile Scrollbar hiding for horizontal scroll areas */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-brand-navy font-sans antialiased p-2 sm:p-4 md:p-8 min-h-screen">
+
+    <div class="max-w-6xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden border border-brand-grey/30">
+
+        <!-- Header -->
+        <header class="bg-brand-navy text-white p-6 sm:p-8 border-b-4 border-brand-teal">
+            <h1 class="text-2xl sm:text-3xl font-bold mb-2">Structuring a Prompt</h1>
+            <p class="text-base sm:text-lg opacity-90">Learn how to structure effective Copilot instructions for everyday admin and compliance work, from quick emails to custom agents.</p>
+        </header>
+
+        <!-- Main Navigation -->
+        <nav class="flex border-b border-brand-grey/30 bg-gray-50 px-4 sm:px-8 pt-4 gap-4 sm:gap-6 overflow-x-auto hide-scrollbar whitespace-nowrap">
+            <button onclick="openMainTab('page1', this)" class="main-tab-btn active-tab pb-3 text-base sm:text-lg font-semibold text-gray-500 hover:text-brand-navy transition-colors shrink-0">
+                1. The PARTS Framework
+            </button>
+            <button onclick="openMainTab('page2', this)" class="main-tab-btn pb-3 text-base sm:text-lg font-semibold text-gray-500 hover:text-brand-navy transition-colors shrink-0">
+                2. Prompt Examples
+            </button>
+            <button onclick="openMainTab('page3', this)" class="main-tab-btn pb-3 text-base sm:text-lg font-semibold text-gray-500 hover:text-brand-navy transition-colors shrink-0">
+                3. Prompt Builder
+            </button>
+        </nav>
+
+        <!-- ================= PAGE 1: PARTS & STRATEGIES ================= -->
+        <section id="page1" class="main-tab-content active-content">
+            <!-- PARTS Refresher -->
+            <div class="p-4 sm:p-6 md:p-8 bg-brand-ice/20">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-brand-navy flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-brand-pink"></i> Anatomy of a Good Prompt
+                </h2>
+                <!-- Responsive Grid: 2 cols on mobile, 3 on tablet, 5 on desktop -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                    <div class="bg-white p-3 sm:p-4 rounded-lg shadow-sm border border-brand-grey/20 text-center hover:shadow-md transition-shadow">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 mx-auto bg-brand-navy text-white rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl mb-2 sm:mb-3 shadow-inner">P</div>
+                        <h3 class="font-bold text-brand-navy text-sm sm:text-base">Persona</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">Identify the AI's role.</p>
+                    </div>
+                    <div class="bg-white p-3 sm:p-4 rounded-lg shadow-sm border border-brand-grey/20 text-center hover:shadow-md transition-shadow">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 mx-auto bg-brand-pink text-white rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl mb-2 sm:mb-3 shadow-inner">A</div>
+                        <h3 class="font-bold text-brand-navy text-sm sm:text-base">Aim</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">State your specific objective.</p>
+                    </div>
+                    <div class="bg-white p-3 sm:p-4 rounded-lg shadow-sm border border-brand-grey/20 text-center hover:shadow-md transition-shadow">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 mx-auto bg-brand-teal text-brand-navy rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl mb-2 sm:mb-3 shadow-inner">R</div>
+                        <h3 class="font-bold text-brand-navy text-sm sm:text-base">Recipient</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">Specify your audience.</p>
+                    </div>
+                    <div class="bg-white p-3 sm:p-4 rounded-lg shadow-sm border border-brand-grey/20 text-center hover:shadow-md transition-shadow">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 mx-auto bg-brand-grey text-brand-navy rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl mb-2 sm:mb-3 shadow-inner">T</div>
+                        <h3 class="font-bold text-brand-navy text-sm sm:text-base">Theme</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">Describe style &amp; tone.</p>
+                    </div>
+                    <div class="bg-white p-3 sm:p-4 rounded-lg shadow-sm border border-brand-grey/20 text-center hover:shadow-md transition-shadow col-span-2 md:col-span-1 lg:col-span-1">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 mx-auto bg-brand-ice text-brand-navy border-2 border-brand-teal rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl mb-2 sm:mb-3 shadow-inner">S</div>
+                        <h3 class="font-bold text-brand-navy text-sm sm:text-base">Structure</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">Note desired format.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prompting Strategies -->
+            <div class="p-4 sm:p-6 md:p-8 border-t border-brand-grey/20">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+                    <h2 class="text-xl sm:text-2xl font-bold text-brand-navy">Prompting Strategies</h2>
+                    <span class="bg-brand-navy text-brand-teal text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 uppercase rounded tracking-wide w-fit">Garbage In, Garbage Out</span>
+                </div>
+
+                <div class="bg-brand-ice/30 border-l-4 border-brand-pink p-4 sm:p-5 rounded-lg mb-6">
+                    <h3 class="font-bold text-brand-navy mb-2 flex items-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-triangle-exclamation text-brand-pink"></i> Avoiding "AI Slop"
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-700 mb-3">
+                        <strong>Garbage In, Garbage Out (GIGO)</strong> is the golden rule of prompting. If you give an AI vague, unstructured, or lazy instructions, it will return low-quality, generic responses.
+                    </p>
+                    <p class="text-xs sm:text-sm text-gray-700">
+                        In the industry, this resulting output is often referred to as <strong>"AI Slop"</strong>: content that is overly wordy, lacks human nuance, and sounds completely robotic. In admin and compliance work, slop can also mean vague policy wording or emails that confuse students. Using frameworks like PARTS ensures you get targeted, usable documents and emails instead of slop.
+                    </p>
+                </div>
+
+                <p class="mb-4 sm:mb-6 text-sm sm:text-base text-gray-700">Beyond the PARTS framework, you can adjust how you ask the AI for information depending on the complexity of your task.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                    <div class="flex gap-3 sm:gap-4 p-4 sm:p-5 rounded-lg border border-brand-grey/30 bg-white shadow-sm items-start">
+                        <div class="text-brand-pink text-xl sm:text-2xl pt-1"><i class="fa-solid fa-1"></i></div>
+                        <div>
+                            <h3 class="font-bold text-brand-navy text-base sm:text-lg mb-1">Zero-shot prompting</h3>
+                            <p class="text-xs sm:text-sm text-gray-600">Giving the AI a task without any examples, relying solely on its general knowledge. For example, asking Copilot to summarise a policy in plain English.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 sm:gap-4 p-4 sm:p-5 rounded-lg border border-brand-grey/30 bg-white shadow-sm items-start">
+                        <div class="text-brand-pink text-xl sm:text-2xl pt-1"><i class="fa-solid fa-crosshairs"></i></div>
+                        <div>
+                            <h3 class="font-bold text-brand-navy text-base sm:text-lg mb-1">One-shot prompting</h3>
+                            <p class="text-xs sm:text-sm text-gray-600">Providing a single example to illustrate the desired task and output. For example, pasting one well-written enrolment confirmation email and asking for a matching withdrawal email.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 sm:gap-4 p-4 sm:p-5 rounded-lg border border-brand-grey/30 bg-white shadow-sm items-start">
+                        <div class="text-brand-pink text-xl sm:text-2xl pt-1"><i class="fa-solid fa-layer-group"></i></div>
+                        <div>
+                            <h3 class="font-bold text-brand-navy text-base sm:text-lg mb-1">Few-shot prompting</h3>
+                            <p class="text-xs sm:text-sm text-gray-600">Giving a handful of examples to help the AI grasp the task and desired output format. For example, sharing three completed complaints register entries so new entries follow the same format.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 sm:gap-4 p-4 sm:p-5 rounded-lg border border-brand-grey/30 bg-white shadow-sm items-start">
+                        <div class="text-brand-pink text-xl sm:text-2xl pt-1"><i class="fa-solid fa-link"></i></div>
+                        <div>
+                            <h3 class="font-bold text-brand-navy text-base sm:text-lg mb-1">Chain-of-thought (COT) prompting</h3>
+                            <p class="text-xs sm:text-sm text-gray-600">Encouraging the AI to explain its reasoning process step-by-step, leading to more accurate and logical results. For example, asking Copilot to work through each section of a procedure and explain how it maps to the 2025 RTO Standards before summarising any gaps.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: EXAMPLES ================= -->
+        <section id="page2" class="main-tab-content p-4 sm:p-6 md:p-8">
+            <h2 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-brand-navy">Explore Examples</h2>
+
+            <!-- Sub-Tab Navigation -->
+            <div class="flex overflow-x-auto hide-scrollbar gap-2 mb-6 border-b border-brand-grey/30 pb-2">
+                <button onclick="openSubTab('sub-short', this)" class="sub-tab-btn px-4 sm:px-5 py-2 sm:py-2.5 text-sm sm:text-base rounded-t-lg font-semibold bg-brand-navy text-white transition-colors duration-200 whitespace-nowrap shrink-0">
+                    <i class="fa-solid fa-bolt mr-1 sm:mr-2"></i> Short Prompt
+                </button>
+                <button onclick="openSubTab('sub-chat', this)" class="sub-tab-btn px-4 sm:px-5 py-2 sm:py-2.5 text-sm sm:text-base rounded-t-lg font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors duration-200 whitespace-nowrap shrink-0">
+                    <i class="fa-regular fa-comments mr-1 sm:mr-2"></i> Chat
+                </button>
+                <button onclick="openSubTab('sub-bot', this)" class="sub-tab-btn px-4 sm:px-5 py-2 sm:py-2.5 text-sm sm:text-base rounded-t-lg font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors duration-200 whitespace-nowrap shrink-0">
+                    <i class="fa-solid fa-robot mr-1 sm:mr-2"></i> Bots / Agents
+                </button>
+            </div>
+
+            <!-- Sub-Tab Content: Short Prompt -->
+            <div id="sub-short" class="tab-content active-content">
+                <div class="bg-brand-ice/40 p-4 sm:p-6 rounded-lg mb-4">
+                    <h3 class="text-base sm:text-lg font-bold text-brand-navy mb-2">The Quick Win (Efficiency)</h3>
+                    <p class="mb-4 text-sm sm:text-base">Short prompts are ideal for efficient tasks like fixing grammar, rewriting an email or policy sentence in plain English, or quickly summarising a document. Applying PARTS stops the AI from giving you a generic response.</p>
+
+                    <div class="bg-white p-4 sm:p-5 rounded-lg border-l-4 border-brand-pink shadow-sm">
+                        <p class="text-[10px] sm:text-xs text-brand-pink font-bold uppercase tracking-wider mb-1">Scenario</p>
+                        <p class="text-sm sm:text-base text-gray-700">A sentence in the Refund Policy is written in dense, legal-style language, and students keep calling the office to ask what it means. You need a plain English version for the website and student handbook.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 border border-brand-grey/40 rounded-lg p-4 sm:p-6">
+                    <h4 class="font-bold text-brand-navy mb-3 text-sm sm:text-base"><i class="fa-solid fa-terminal text-brand-teal mr-2"></i> The PARTS Prompt</h4>
+                    <div class="space-y-3 font-mono text-xs sm:text-sm bg-white p-3 sm:p-4 rounded border border-gray-200 shadow-inner break-words">
+                        <p>You are an experienced Student Administration Officer at a registered training organisation (RTO).<span class="prompt-tag tag-p">Persona</span></p>
+                        <p>Rewrite this sentence from our Refund Policy in plain English without changing its meaning: "Refunds of tuition fees paid in advance will be processed in accordance with the provisions herein, subject to written notice of withdrawal being lodged prior to the course commencement date."<span class="prompt-tag tag-a">Aim</span></p>
+                        <p>The audience is prospective and current students, including some with lower literacy levels or English as an additional language.<span class="prompt-tag tag-r">Recipient</span></p>
+                        <p>Keep the tone clear, friendly and professional, and use plain Australian English.<span class="prompt-tag tag-t">Theme</span></p>
+                        <p>Provide three different options in a bulleted list, each under 40 words.<span class="prompt-tag tag-s">Structure</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Tab Content: Chat -->
+            <div id="sub-chat" class="tab-content">
+                <div class="bg-brand-ice/40 p-4 sm:p-6 rounded-lg mb-4">
+                    <h3 class="text-base sm:text-lg font-bold text-brand-navy mb-2">Iterative Drafting</h3>
+                    <p class="mb-4 text-sm sm:text-base">When using Copilot as a teammate, use concise inputs to explore a task first. You don't have to put all the PARTS into the very first message; you can establish them as the chat progresses, checking each step against your own knowledge and the Standards.</p>
+
+                    <div class="bg-white p-4 sm:p-5 rounded-lg border-l-4 border-brand-pink shadow-sm">
+                        <p class="text-[10px] sm:text-xs text-brand-pink font-bold uppercase tracking-wider mb-1">Scenario</p>
+                        <p class="text-sm sm:text-base text-gray-700">You need to draft a one-page procedure for handling student complaints and appeals that supports the 2025 RTO Standards.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 border border-brand-grey/40 rounded-lg p-4 sm:p-6 space-y-4 sm:space-y-6">
+                    <div>
+                        <h4 class="font-bold text-brand-navy mb-2 text-sm sm:text-base"><i class="fa-solid fa-message text-brand-teal mr-2"></i> Message 1</h4>
+                        <div class="font-mono text-xs sm:text-sm bg-white p-3 sm:p-4 rounded border border-gray-200 shadow-inner break-words">
+                            <p>Act as an experienced RTO Compliance Officer <span class="prompt-tag tag-p">Persona</span>. I need to write a procedure for handling student complaints and appeals. List the key steps the procedure should cover under the 2025 RTO Standards, and flag anything I should confirm against the Standards themselves <span class="prompt-tag tag-a">Aim</span>.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center text-brand-grey">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        <span class="text-[10px] sm:text-xs italic ml-2 text-center">(Copilot lists the steps. You check them against the Standards and your current policy, and remove one that doesn't apply.)</span>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-brand-navy mb-2 text-sm sm:text-base"><i class="fa-solid fa-message text-brand-teal mr-2"></i> Message 2</h4>
+                        <div class="font-mono text-xs sm:text-sm bg-white p-3 sm:p-4 rounded border border-gray-200 shadow-inner break-words">
+                            <p>Thanks. Remove step 6, as it doesn't apply to us. The procedure will be read by students, employers and the trainers who receive complaints <span class="prompt-tag tag-r">Recipient</span>. Turn the remaining steps into a one-page procedure with a short purpose statement. Keep the tone clear, neutral and fair, using plain Australian English <span class="prompt-tag tag-t">Theme</span>. Present the steps in a table with columns for Step, Who is responsible, and Timeframe <span class="prompt-tag tag-s">Structure</span>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Tab Content: Bot -->
+            <div id="sub-bot" class="tab-content">
+                <div class="bg-brand-ice/40 p-4 sm:p-6 rounded-lg mb-4">
+                    <h3 class="text-base sm:text-lg font-bold text-brand-navy mb-2">Deep, Ongoing Work</h3>
+                    <p class="mb-4 text-sm sm:text-base">When setting up a Copilot agent to act as a dedicated assistant or to handle complicated, ongoing tasks, you need to give it very detailed instructions upfront. This is exactly when the PARTS framework becomes essential.</p>
+
+                    <div class="bg-white p-4 sm:p-5 rounded-lg border-l-4 border-brand-pink shadow-sm">
+                        <p class="text-[10px] sm:text-xs text-brand-pink font-bold uppercase tracking-wider mb-1">Scenario</p>
+                        <p class="text-sm sm:text-base text-gray-700">You are setting up a Copilot agent to act as an evidence checklist assistant for the RTO team as they prepare for an audit.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 border border-brand-grey/40 rounded-lg p-4 sm:p-6">
+                    <h4 class="font-bold text-brand-navy mb-3 text-sm sm:text-base"><i class="fa-solid fa-code text-brand-teal mr-2"></i> The System Prompt</h4>
+                    <div class="space-y-3 font-mono text-xs sm:text-sm bg-white p-3 sm:p-4 rounded border border-gray-200 shadow-inner break-words">
+                        <p>**Role:** You are an RTO Compliance Assistant helping staff check their audit evidence against the 2025 RTO Standards.<span class="prompt-tag tag-p">Persona</span></p>
+                        <p>**Objective:** Your goal is to help the user build an evidence checklist for one Standard at a time. Skip any formal intros. Ask exactly three questions, one at a time, waiting for the user to answer before moving to the next. Only use the Standards and HTC policy documents you have been given. If you are unsure, say so and suggest the user checks the source document.<span class="prompt-tag tag-a">Aim</span></p>
+                        <p>**Audience:** The user is a busy member of the admin or RTO team who may not know every Standard in detail.<span class="prompt-tag tag-r">Recipient</span></p>
+                        <p>**Tone:** The tone must be professional, supportive and concise. Use Australian English (e.g., 'organise', 'recognise') and explain any compliance terms in plain language.<span class="prompt-tag tag-t">Theme</span></p>
+                        <p>**Format:**<span class="prompt-tag tag-s">Structure</span><br>
+                        - Question 1: Which Standard are you preparing evidence for (e.g., Standard 2.1)?<br>
+                        - Question 2: What documents or records do you already have?<br>
+                        - Question 3: When is the evidence due, and who will review it?<br>
+                        - After the final response, provide a checklist table with columns for Evidence item, Where it is kept, and Status (Have or Need), then remind the user that a person must review the evidence before it is submitted.</p>
+                    </div>
+                    <p class="text-[10px] sm:text-xs text-gray-500 mt-4 italic">*Note the use of asterisks (**) to highlight headings so the AI doesn't get confused by the length.*</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: PROMPT BUILDER ================= -->
+        <section id="page3" class="main-tab-content bg-brand-navy text-white relative overflow-hidden h-full">
+            <!-- Decorative circle -->
+            <div class="absolute -top-16 -right-16 sm:-top-24 sm:-right-24 w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-brand-teal opacity-10"></div>
+
+            <div class="relative z-10 p-4 sm:p-6 md:p-8">
+                <h2 class="text-xl sm:text-2xl font-bold mb-2">Try It Yourself: The Prompt Builder</h2>
+                <p class="text-sm sm:text-base text-brand-ice mb-6 sm:mb-8">Fill in the fields below to construct your own admin or compliance prompt using the PARTS framework.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                    <!-- Form -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-brand-teal mb-1">Persona</label>
+                            <input type="text" id="input-p" placeholder="e.g. You are an RTO Compliance Officer or Student Administration Officer..." class="w-full p-2.5 sm:p-3 rounded text-sm sm:text-base text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-pink border-none" oninput="updatePreview()">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-brand-teal mb-1">Aim</label>
+                            <input type="text" id="input-a" placeholder="e.g. Write a 150-word email to a student about their enrolment..." class="w-full p-2.5 sm:p-3 rounded text-sm sm:text-base text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-pink border-none" oninput="updatePreview()">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-brand-teal mb-1">Recipient</label>
+                            <input type="text" id="input-r" placeholder="e.g. For students, employers, trainers or the auditor..." class="w-full p-2.5 sm:p-3 rounded text-sm sm:text-base text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-pink border-none" oninput="updatePreview()">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-brand-teal mb-1">Theme</label>
+                            <input type="text" id="input-t" placeholder="e.g. Keep it clear, friendly, professional, and use Aus English..." class="w-full p-2.5 sm:p-3 rounded text-sm sm:text-base text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-pink border-none" oninput="updatePreview()">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-brand-teal mb-1">Structure</label>
+                            <input type="text" id="input-s" placeholder="e.g. Present as a checklist of evidence for Standard 2.1..." class="w-full p-2.5 sm:p-3 rounded text-sm sm:text-base text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-pink border-none" oninput="updatePreview()">
+                        </div>
+                    </div>
+
+                    <!-- Live Preview -->
+                    <div class="flex flex-col h-full mt-2 lg:mt-0">
+                        <label class="block text-xs sm:text-sm font-bold text-brand-ice mb-1">Your Generated Prompt</label>
+                        <div class="bg-white rounded-lg p-3 sm:p-4 flex-grow flex flex-col min-h-[200px] sm:min-h-[300px]">
+                            <textarea id="prompt-preview" readonly class="w-full flex-grow text-brand-navy font-mono text-xs sm:text-sm resize-none focus:outline-none bg-transparent" placeholder="Your prompt will appear here..."></textarea>
+                            <div class="mt-3 sm:mt-4 flex justify-end">
+                                <button onclick="copyPrompt()" id="copy-btn" class="w-full sm:w-auto justify-center bg-brand-teal hover:bg-teal-400 text-brand-navy font-bold py-2 sm:py-2.5 px-4 rounded transition-colors flex items-center gap-2 shadow-sm text-sm sm:text-base">
+                                    <i class="fa-regular fa-copy"></i> Copy Prompt
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JavaScript for interactivity -->
+    <script>
+        // Main Navigation Logic
+        function openMainTab(tabId, btnElement) {
+            // Hide all main pages
+            const pages = document.querySelectorAll('.main-tab-content');
+            pages.forEach(page => page.classList.remove('active-content'));
+
+            // Reset main tab buttons
+            const buttons = document.querySelectorAll('.main-tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active-tab'));
+
+            // Show selected page
+            document.getElementById(tabId).classList.add('active-content');
+
+            // Highlight active button
+            btnElement.classList.add('active-tab');
+        }
+
+        // Sub-Tab Switching Logic (for Page 2)
+        function openSubTab(tabId, btnElement) {
+            // Hide all sub-content
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active-content'));
+
+            // Reset all sub-buttons
+            const buttons = document.querySelectorAll('.sub-tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-brand-navy', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-600');
+            });
+
+            // Show selected content
+            document.getElementById(tabId).classList.add('active-content');
+
+            // Highlight selected button
+            btnElement.classList.remove('bg-gray-100', 'text-gray-600');
+            btnElement.classList.add('bg-brand-navy', 'text-white');
+        }
+
+        // Prompt Builder Logic
+        function updatePreview() {
+            const p = document.getElementById('input-p').value.trim();
+            const a = document.getElementById('input-a').value.trim();
+            const r = document.getElementById('input-r').value.trim();
+            const t = document.getElementById('input-t').value.trim();
+            const s = document.getElementById('input-s').value.trim();
+
+            let result = "";
+            if (p) result += p + "\n";
+            if (a) result += a + "\n";
+            if (r) result += r + "\n";
+            if (t) result += t + "\n";
+            if (s) result += s;
+
+            document.getElementById('prompt-preview').value = result;
+        }
+
+        // Copy to Clipboard Logic
+        function copyPrompt() {
+            const previewText = document.getElementById('prompt-preview');
+            const copyBtn = document.getElementById('copy-btn');
+
+            if (!previewText.value) return;
+
+            previewText.select();
+            previewText.setSelectionRange(0, 99999); // For mobile devices
+
+            try {
+                document.execCommand('copy');
+                // Visual feedback
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                copyBtn.classList.remove('bg-brand-teal');
+                copyBtn.classList.add('bg-brand-pink', 'text-white');
+
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    copyBtn.classList.remove('bg-brand-pink', 'text-white');
+                    copyBtn.classList.add('bg-brand-teal');
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+            }
+        }
+    </script>
+</body>
+</html>
